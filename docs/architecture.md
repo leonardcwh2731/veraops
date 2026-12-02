@@ -5,7 +5,7 @@
 **Onboarding (once per client).** A full scan runs only when the operator starts it, never on Google sign-in.
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart TD
     S1["Scan Gmail +<br/>Calendar"] --> S3["Save + check<br/>addresses"]
     S3 --> S4["Find + check<br/>LinkedIn<br/>profile"]
@@ -21,7 +21,7 @@ flowchart TD
 **Daily operations.** A nightly maintenance package refreshes the data the operator reads first thing in the morning; digests are sent only when the operator schedules them.
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart TD
     M["Nightly<br/>refresh"] --> M1["Bring back<br/>rested<br/>contacts"]
     M --> M2["Log what the<br/>client sent"]

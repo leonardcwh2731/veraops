@@ -21,7 +21,7 @@ Every weekday, each agency founder gets a short digest with three people worth r
 ## Architecture
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
     A["Gmail +<br/>Calendar"] --> B["Find real<br/>connections"]
     B --> C["Match each<br/>to LinkedIn"]
