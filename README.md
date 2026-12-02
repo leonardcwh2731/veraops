@@ -8,7 +8,7 @@ Creative and marketing agencies win most of their work through relationships: pa
 
 ## What the system does
 
-Every weekday, each agency founder gets a short digest with three people worth reconnecting with, a reason to reach out today, and a drafted email in their own voice. Behind it:
+Each weekday digest gives an agency founder three people worth reconnecting with, a reason to reach out today, and a drafted email in their own voice. Digests go out only when the operator has reviewed and scheduled them. Behind it:
 
 1. **Mine** the founder's Gmail and Calendar for real two-way relationships.
 2. **Resolve** each address to a person, a LinkedIn profile and a company.
@@ -34,12 +34,12 @@ flowchart LR
     I --> J["Score the<br/>drafts"]
     I --> K["Track<br/>replies +<br/>meetings"]
     K --> L["Report<br/>results"]
-    G -.-> M["Find warm<br/>intros"]
+    G -.-> M["Warm intros<br/>(stopped)"]
     K -.-> N["Link CRM<br/>(Attio) and<br/>Claude"]
-    G -.-> O["Founder<br/>sorts<br/>contacts"]
+    G -.-> O["Founder<br/>sorts<br/>(replaced)"]
 ```
 
-Each box is one process repo, listed in the table below in the same order: find connections, match, add role and company, find email, watch signals, pick, draft, score drafts, track replies, report, then the three side processes (warm intros, CRM and Claude access, founder review).
+Each box is one process repo, listed in the table below in the same order: find connections, match, add role and company, find email, watch signals, pick, draft, score drafts, track replies, report, then the three side processes (warm intros, CRM and Claude access, founder review). The two dashed side boxes marked stopped and replaced are the experiments described below.
 
 More detail in [docs/architecture.md](docs/architecture.md).
 
@@ -57,9 +57,9 @@ More detail in [docs/architecture.md](docs/architecture.md).
 | [llm-draft-evaluation](https://github.com/leonardcwh2731/llm-draft-evaluation) | You can't improve AI copy you don't measure; one edit should not become a permanent rule |
 | [outcome-attribution-and-journeys](https://github.com/leonardcwh2731/outcome-attribution-and-journeys) | Naive mailbox detection inflates wins; one label hides how a relationship unfolded |
 | [pipeline-reporting](https://github.com/leonardcwh2731/pipeline-reporting) | Raw counts don't say what to scale or stop; rates need the right denominators and a fair baseline |
-| [warm-intro-discovery](https://github.com/leonardcwh2731/warm-intro-discovery) | Finding who can introduce you to a new account is manual; referrals inside threads get lost. **Experiment that did not work** (see below) |
+| [warm-intro-discovery](https://github.com/leonardcwh2731/warm-intro-discovery) | Finding who can introduce you to a new account is manual. **Experiment that did not work** (see below), stopped with nothing replacing it. Tracking referrals made inside email threads still runs in production |
 | [gtm-integrations](https://github.com/leonardcwh2731/gtm-integrations) | CRM and relationship data drift apart; an AI assistant needs read-only, logged access to client data |
-| [relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game) | Only the founder knows who was really a client, prospect or connector; reviewing 2,000+ contacts in a spreadsheet fails. **Experiment that did not work** (see below) |
+| [relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game) | Only the founder knows who was really a client, prospect or connector; reviewing 2,000+ contacts in a spreadsheet fails. **Experiment that did not work** (see below), replaced by the contact selection agent |
 
 ## Two experiments that did not work
 
@@ -68,7 +68,7 @@ Not everything we built stayed. These two were tested with real clients and drop
 **1. Finding who can introduce you** ([warm-intro-discovery](https://github.com/leonardcwh2731/warm-intro-discovery)). We used Prospeo and LinkedIn data to find people who could introduce a founder to a new account: ex-colleagues, people who recommended the contact, people who engage with their posts. It worked technically, but not commercially:
 - Agencies don't ask for introductions this way. A name alone is not a natural reason to ask a contact for a big favour.
 - An introduction request can take weeks or months, so nobody could tell whether a suggestion was worth it.
-- The people we found were not always the people the contact really knows. The ties that lead to an introduction are mostly invisible in public data, so better search could not fix it. We stopped the feature altogether.
+- The people we found were not always the people the contact really knows. The ties that lead to an introduction are mostly invisible in public data, so better search could not fix it. We stopped the feature altogether, with nothing replacing it. One part survives: tracking referrals that contacts make inside email threads, which still runs in production.
 
 **2. The relationship cleaning game** ([relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game)). After onboarding, founders reviewed their AI-tiered contacts in a fast, pre-filled list. It still took too long: a 2,000 to 3,000 contact roster is hours of review, and it added work to the plate of a founder who signed up to have that work taken away.
 
@@ -78,11 +78,10 @@ Not everything we built stayed. These two were tested with real clients and drop
 
 Across US and Canadian agencies: **$350K+ in proposals and $160K+ in closed-won revenue.**
 
-- **$116,649 closed won** for a NY video production agency: 371 reached, 45 replies (12.1%), 20 unique / 32 total meetings (8.6%).
-- **$100,000 in proposals** for a NY creative studio: 390 reached, 40 replies (10.3%), 17 total meetings (4.4%).
-- **$17,700 closed won** for a Vancouver marketing agency: 107 reached, 18 replies (16.8%), 2 meetings (1.9%).
-- **$27,000 closed won** for a Washington DC video production agency.
-- Founders kept outreach streaks of 90, 43, 34 and 33 workdays.
+- $116,649 closed won for a NY video production agency
+- $100,000 in proposals for a NY creative studio
+- $17,700 closed won for a Vancouver marketing agency
+- $27,000 closed won for a Washington DC video production agency
 
 Scale: 138,000+ inbox addresses scanned, signals tracked across 25,000 contacts, 5,500+ contacts delivered with drafts across 500+ daily digests, 290+ real sends compared against their AI drafts.
 
@@ -91,8 +90,8 @@ Scale: 138,000+ inbox addresses scanned, signals tracked across 25,000 contacts,
 - **Python** on DigitalOcean (an always-on service plus scheduled jobs), moved from n8n as the workflows outgrew no-code.
 - **Postgres (Supabase)** as one data layer linking inbox, calendar, enrichment, CRM and outcomes.
 - **Claude** for extraction, classification, ranking support and drafting, with rules enforced in code around every model call.
-- **Google:** Gmail API, Calendar API, Gmail push via Cloud Pub/Sub, OAuth with restricted-scope verification.
-- **People and company data:** RapidAPI (LinkedIn profiles, posts, companies, jobs), Serper.dev (Google search), Apify (Google News), Prospeo (people search).
+- **Google:** Gmail API and Calendar API with read-only OAuth scopes, plus an Apps Script ping on the shared inbox for near-real-time alerts.
+- **People and company data:** RapidAPI (LinkedIn profiles, posts, companies, jobs), FindyMail (reverse email lookup, the first LinkedIn discovery step), Serper.dev (Google search), Apify (Google News).
 - **Email finding and verification:** Reverse Contact, then Hunter, every address (including one already on file) checked by BounceBan, all through the Monid gateway.
 - **Delivery and ops:** Postmark (email), Slack (alerts and account updates), Attio (CRM app), a read-only MCP server for Claude, Playwright (headless site snapshots).
 

@@ -20,11 +20,11 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 ## December 2026
 
 **Contact data and enrichment**
-- Rebuilt the email waterfall around three finders and one independent deliverability check, after a provider marked an address at a former employer as verified. See [email-enrichment-waterfall](https://github.com/leonardcwh2731/email-enrichment-waterfall).
-- Archived the two retired email providers instead of deleting them, so the old path can be read if a past result needs explaining.
+- Rebuilt the email waterfall as two finders (Reverse Contact, then Hunter) with every address, including one already on file, checked by an independent deliverability verifier (BounceBan), all through one gateway (Monid). A third finder was trialled and dropped after it rescued no contacts in a live test. See [email-enrichment-waterfall](https://github.com/leonardcwh2731/email-enrichment-waterfall).
+- Took the two previous providers out of the email waterfall and archived that code instead of deleting it, so the old path can be read if a past result needs explaining.
 
 **Reliability and cost**
-- Resized the always-on service after snapshot preview builds ran out of memory on a smaller instance, and recorded the size in the app spec so the docs and the deployment agree.
+- Briefly raised the always-on service's memory after snapshot preview builds ran out of memory, then returned it to the smaller size the same day; the app spec records the live size.
 
 ## November 2026
 
@@ -39,9 +39,10 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Saved the display name from each email header and used it to check discovered profiles, which caught matches that were the right company but the wrong person.
 
 **Signals**
-- Added a custom feed for the client: recent LinkedIn posts from people they reached out to, with drafted comments to copy and a way to skip a person, so they can stay visible without cold outreach.
+- Added a custom feed for the client: recent LinkedIn posts from people they reached out to, with a saved comment box to copy from and a way to skip a post or a person, so they can stay visible without cold outreach.
 - Let the client save people who engage with those posts into a network list, enriched on save, while never offering anyone they already emailed.
 - Found meetings booked through a contact's own scheduling tool, which carry no attendee address and were being missed.
+- Withheld any signal the client switched off in digest settings from the draft prompt, so the email never opens on a hook the card hides.
 
 **Outcomes and attribution**
 - Required that a contact was not already in conversation with the client when suggested; a live thread is no longer counted as a reconnection. See [outcome-attribution-and-journeys](https://github.com/leonardcwh2731/outcome-attribution-and-journeys).
@@ -69,7 +70,7 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Added a security monitor that logs wrong-secret calls, forged pushes and foreign-origin requests, and reports anomalies on the weekly report.
 
 **Reliability and cost**
-- Removed a nightly cluster-refresh step and ran the weekly maintenance package earlier, after the weekly run had failed to finish on several Sundays.
+- Removed the weekly cluster-refresh step and ran the weekly maintenance package earlier, after the weekly run had failed to finish on several Sundays.
 - Made the public route probe alert only after two failed runs in a row, after every past alert turned out to be a single blip.
 - Retired the nightly relationship conversations email, since the same events now appear in the Control Tower.
 
@@ -81,7 +82,7 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Made clusters start empty for new clients: onboarding recommends, and nothing is added to the checklist or the client dashboard until the operator chooses it.
 - Added a selection strategy list (default, recent job change, promotion, hiring, company news, oldest interaction) so the operator can switch how the pool is ordered.
 - Added "Push to bottom" for obvious no's, and a "Suggested before" filter, so repeat scanning is faster.
-- Made Recommend Contacts draw only from the pickable pool, and never re-offer someone already sent for clients who asked for that.
+- Stopped Recommend Contacts re-offering someone already sent, for a client who asked for that.
 
 **Contact data and enrichment**
 - Added a stale-address check: an address at a former employer triggers a search for the new one, or the contact moves to the unreachable tier.
@@ -94,18 +95,17 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 
 **Signals**
 - Added LinkedIn connection acceptances and website visits after outreach to the momentum section, each said once and only when its link was in the email actually sent.
-- Withheld any signal the client switched off in digest settings from the draft prompt, so the email never opens on a hook the card hides.
 
 **Drafting and voice**
 - Sent a full report on every client send (sent copy, suggested copy, kept and added words, time taken) and added real-time voice learning, gated by a bias check against the client's recent sends. See [outreach-voice-and-guardrails](https://github.com/leonardcwh2731/outreach-voice-and-guardrails).
 - Stripped stock lines such as "I've been meaning to reach out" from every client's drafts, and self-introductions from one client's drafts.
 - Made "Why reach out today" follow the operator's edited email, so the stated reason matches the hook the email actually uses.
-- Applied each client's recurring edits back into their drafting notes, so the operator stops making the same fixes.
+- Turned one client's recurring operator edits into drafting rules and banned lines, so the operator stops making the same fixes.
 
 **Digest delivery**
 - Added per-client digest section switches, applied in code on every send path, and froze the settings onto a scheduled digest at schedule time.
 - Made a scheduled digest send the exact copy its card showed, with links re-issued, instead of re-rendering with fresh model output at send time.
-- Removed the preview requirement before sending or scheduling, now that every scheduled copy is the reviewed copy.
+- Removed the preview requirement before sending or scheduling a digest, and later a snapshot.
 - Added "Reach out later" as a twin of "Bad contact" in the digest, so a client can park a contact with a reason without excluding them.
 - Added a work timer on the delivery page that records time per client and step, so the cost of producing each digest and snapshot is measured.
 
@@ -125,7 +125,7 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 **Integrations (CRM, MCP, Slack)**
 - Shipped a read-only MCP connector with Google sign-in limited to allowed users, so an AI assistant can answer questions about clients, outcomes, costs and live inbox data but can never write. See [gtm-integrations](https://github.com/leonardcwh2731/gtm-integrations).
 - Added a pattern engine that finds patterns across clients each night, compares each client to its own baseline, and labels small samples as early.
-- Added a Gmail push webhook and an inbox script so client sends and bad-contact emails are seen within minutes instead of overnight.
+- Added an inbox script on the shared relationships inbox so bad-contact emails and client sends copied to it are seen within minutes instead of overnight, with a Gmail push webhook built alongside.
 - Added a Slack account-management agent: requests from client emails are posted to a channel, and an operator reply in the thread carries out the change.
 - Added a Slack-style editor for account updates with preview, send and scheduled send to each client's channel.
 
@@ -138,8 +138,8 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 
 **Onboarding**
 - Ended onboarding with ranking and a dashboard build, and removed the last human review step, so a new client goes from connected inbox to ready pool in one pass.
-- Asked newly verified clients to book their first digest call within a set window, and created their dashboard page automatically.
-- Ran a short-lived trial scan that found good contacts live on a sales call, then retired it in favour of the full scan. See Experiments.
+- Asked newly verified clients to book their first digest call before anything else.
+- Built a short-lived trial scan to find a handful of good contacts live on a sales call, then retired it: before enrichment it could only order candidates by mailbox volume, which surfaced the wrong people.
 
 **Contact data and enrichment**
 - Made the email waterfall start with a provider that charges only on a match, so a miss costs nothing and a hit skips the paid steps.
@@ -171,7 +171,6 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Recovered a missed meeting on the next scan instead of losing it.
 
 **Reporting and dashboards**
-- Added a monthly feedback portal where a client marks up three of their own digests and answers questions on the rest of the service, with answers autosaved.
 - Added outreach analysis per digest: time taken per contact, timing bands, and suggested versus sent copy side by side.
 - Merged the per-client conversations emails into one numbered email in sidebar order.
 
@@ -181,8 +180,7 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Treated Gmail quota errors as transient with a backoff long enough to outlast the limit.
 
 **Experiments**
-- Stopped the client relationship cleaning game because founders took too long and it added work to their plate; removed its review tables and folded its "important" flag into the live ranking. See [relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game).
-- Retired the trial scan after measuring it: it could only order candidates by mailbox volume, which surfaced the wrong people, and the full scan already did the job.
+- Removed the cleaning game's remaining review tooling and tables, and folded its "important" flag into the live ranking. See [relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game).
 
 ## August 2026
 
@@ -221,7 +219,8 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Turned the weekly recap into a snapshot like the monthly and quarterly ones, and moved "what to do next" into a separate follow-up digest.
 - Added a coaching-style analysis box above each snapshot's statistics, with its shape and verdict enforced in code rather than by the prompt.
 - Added a usage view that audits suggested copy by how fast clients send it and how much they rewrite. See [llm-draft-evaluation](https://github.com/leonardcwh2731/llm-draft-evaluation).
-- Rebuilt the Control Tower with a report ledger showing when each operator report last went out.
+- Added a report ledger to the Control Tower showing when each operator report last went out.
+- Added a monthly feedback portal where a client marks up three of their own digests and answers questions on the rest of the service, with answers autosaved.
 - Added a client dashboard reached by request, not by a shared link.
 
 **Reliability and cost**
@@ -268,7 +267,6 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Attributed each reply to the outreach stage that broke the silence, and tracked a three-stage follow-up cadence from real send dates.
 - Moved recap stats to an activity model, so replies and meetings count in the period they happened, not the period the contact was suggested.
 - Added deal stages to journeys, so proposals, opportunity value and closed won come from the conversation itself.
-- Required a client-sent email to the contact before counting outreach, after copied contacts were counted as contacted.
 
 **Reporting and dashboards**
 - Replaced the Sankey diagram with a horizontal funnel drawn from the same counts as the stat tiles, so the picture and the numbers cannot disagree. See [pipeline-reporting](https://github.com/leonardcwh2731/pipeline-reporting).
@@ -312,11 +310,11 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 
 **Outcomes and attribution**
 - Introduced a six-state outcome model with a QC gate that re-verifies every claimed outcome against the live mailbox before a scan runs.
-- Excluded drafts, scheduled and snoozed messages from outcome evidence.
+- Excluded unsent drafts from outcome evidence, and required a client-sent email addressed to the contact before counting outreach, after copied contacts were counted as contacted.
 
 **Reporting and dashboards**
-- Built the client relationships page with per-client views for profile, relationships, digest, recap and monitoring.
-- Added weekly, monthly and quarterly recaps with a preview gate before the client send.
+- Built the client relationships page with per-client views for profile, relationships, digest and recap.
+- Added the quarterly recap next to the weekly and monthly ones, and a hard preview gate before any recap reaches the client.
 
 **Integrations (CRM, MCP, Slack)**
 - Added a weekly reconciliation between the CRM and the database that fixes tracking drift without deleting anything.
@@ -327,9 +325,12 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Capped the number of cards baked into the dashboard page, after a page grew too large to render.
 
 **Experiments**
-- Launched the relationship cleaning game: clients reviewed AI-tiered contacts in a paced, pre-filled list instead of a spreadsheet. It was removed at the end of the month in favour of fully automated onboarding, and later replaced by the contact selection agent. See [relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game).
+- Launched the relationship cleaning game: clients reviewed AI-tiered contacts in a paced, pre-filled list instead of a spreadsheet. It was stopped at the end of the month because founders took too long and it added work to their plate; the contact selection agent later replaced it. See [relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game).
 
 ## May 2026
+
+**Onboarding**
+- Moved the Google sign-in callback off n8n onto the Python service.
 
 **Contact data and enrichment**
 - Added a guard against URL-shortener domains and implausible company domains in the email waterfall, and bootstrapped a missing domain from search.
@@ -358,7 +359,7 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 ## April 2026
 
 **Onboarding**
-- Added Google sign-in and email verification for new clients, replacing the old n8n callback.
+- Added Google sign-in and email verification for new clients.
 - Hardened the pipeline for new client onboarding, with a stop point between phases.
 
 **Contact data and enrichment**
