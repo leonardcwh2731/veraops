@@ -5,7 +5,7 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 ## Highlights
 
 - **Moved the pipeline from n8n to Python on DigitalOcean (March).** The workflows had outgrown no-code; code gave tests, version control and room for the rules that came later.
-- **Made tiering deterministic and ICP-driven (May).** Every contact lands in one of five tiers by fixed rules, so the same roster always tiers the same way and the daily pick is explainable.
+- **Made tiering deterministic and ICP-driven (May).** Every contact lands in one of five tiers by fixed rules, so the same roster always tiers the same way and the daily pick is explainable. See [contact-tiering](https://github.com/leonardcwh2731/contact-tiering).
 - **Built the shared email-enrichment waterfall (April to December).** One ordered chain of finders and verifiers serves every phase, so a contact is either reachable at a current address or honestly marked unreachable. See [email-enrichment-waterfall](https://github.com/leonardcwh2731/email-enrichment-waterfall).
 - **Added hard client-trust guards on the digest (June).** A contact is never re-suggested inside its cooldown, and a card with no real reason to reach out is dropped and replaced instead of sent.
 - **Replaced the six-state outcome model with a nine-stage progress model (July to August).** Replies, meetings, referrals, proposals and closed deals are each dated to when they happened, so each result is counted in the period it actually happened. See [outcome-attribution-and-journeys](https://github.com/leonardcwh2731/outcome-attribution-and-journeys).
@@ -14,7 +14,7 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - **Measured how much of each AI draft was really used (August to October).** 290+ sends were compared word by word against the suggested copy, which turned voice tuning from guesswork into a number. See [llm-draft-evaluation](https://github.com/leonardcwh2731/llm-draft-evaluation).
 - **Made delivery scheduled-only (September).** Nothing reaches a client unless the operator scheduled it, which removed a class of unwanted automatic sends.
 - **Added per-call cost tracking (June to October).** Every paid API call is logged per client, per day and per stage, so each digest, snapshot and maintenance run has a real cost.
-- **Shipped a read-only MCP connector and a pattern engine (October).** An AI assistant can answer questions about clients and outcomes from live data but can never change anything. See [gtm-integrations](https://github.com/leonardcwh2731/gtm-integrations).
+- **Shipped a read-only MCP connector and a pattern engine (October).** An AI assistant can answer questions about clients and outcomes from live data but can never change anything. See [mcp-server-development](https://github.com/leonardcwh2731/mcp-server-development).
 - **Built the client dashboard and weekly key-account report (November).** Clients see their accounts, clusters, outreach analysis and reconnection journeys, and nothing goes live until the operator deploys it. See [pipeline-reporting](https://github.com/leonardcwh2731/pipeline-reporting).
 
 ## December 2026
@@ -123,7 +123,7 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Added a digest upgrades view showing a client's latest digest rendered at every past version.
 
 **Integrations (CRM, MCP, Slack)**
-- Shipped a read-only MCP connector with Google sign-in limited to allowed users, so an AI assistant can answer questions about clients, outcomes, costs and live inbox data but can never write. See [gtm-integrations](https://github.com/leonardcwh2731/gtm-integrations).
+- Shipped a read-only MCP connector with Google sign-in limited to allowed users, so an AI assistant can answer questions about clients, outcomes, costs and live inbox data but can never write. See [mcp-server-development](https://github.com/leonardcwh2731/mcp-server-development).
 - Added a pattern engine that finds patterns across clients each night, compares each client to its own baseline, and labels small samples as early.
 - Added an inbox script on the shared relationships inbox so bad-contact emails and client sends copied to it are seen within minutes instead of overnight, with a Gmail push webhook built alongside.
 - Added a Slack account-management agent: requests from client emails are posted to a channel, and an operator reply in the thread carries out the change.
@@ -337,7 +337,7 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Added a data quality agent that checks relationship fields after extraction, before CRM updates, and before each digest send.
 
 **Selection and ranking**
-- Redesigned tiering as deterministic and ICP-driven, with five tiers and one continuous rank, after rolling back a first attempt that broke the daily pipeline.
+- Redesigned tiering as deterministic and ICP-driven, with five tiers and one continuous rank, after rolling back a first attempt that broke the daily pipeline. See [contact-tiering](https://github.com/leonardcwh2731/contact-tiering).
 - Added a hard recency gate that excludes contacts emailed in the recent past, and a competitor screen.
 - Added a buyers-only guard on the digest across all clients.
 
@@ -346,10 +346,13 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Grounded time references in drafts in today's date.
 
 **Integrations (CRM, MCP, Slack)**
-- Merged the CRM backend into the main repository as a sibling service with OAuth and native webhooks. See [gtm-integrations](https://github.com/leonardcwh2731/gtm-integrations).
+- Merged the CRM backend into the main repository as a sibling service with OAuth and native webhooks. See [attio-app-development](https://github.com/leonardcwh2731/attio-app-development).
 - Synced new, updated, deleted and merged CRM records back to the database, with operator edits locked against later AI extraction.
 - Added two CRM actions an operator can click: enrich an email, and compose an outreach draft.
 - Added website-visitor tracking with Slack visitor cards.
+
+**Experiments**
+- Built a HubSpot app so agencies on HubSpot could see relationship context, signals, suggested outreach and tiers on their own contact records. It did not get enough traction, so the service was stopped. See [hubspot-app-development](https://github.com/leonardcwh2731/hubspot-app-development).
 
 **Reliability and cost**
 - Fixed a pagination bug that dropped and duplicated rows on large reads.
