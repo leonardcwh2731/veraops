@@ -73,7 +73,10 @@ Scale: 138,000+ inbox addresses scanned, signals tracked across 25,000 contacts,
 - **Python** on DigitalOcean (an always-on service plus scheduled jobs), moved from n8n as the workflows outgrew no-code.
 - **Postgres (Supabase)** as one data layer linking inbox, calendar, enrichment, CRM and outcomes.
 - **Claude** for extraction, classification, ranking support and drafting, with rules enforced in code around every model call.
-- **Integrations:** Gmail and Calendar (Google restricted-scope verified), LinkedIn data APIs, email finders and verifiers, Attio, Slack, Postmark.
+- **Google:** Gmail API, Calendar API, Gmail push via Cloud Pub/Sub, OAuth with restricted-scope verification.
+- **People and company data:** RapidAPI (LinkedIn profiles, posts, companies, jobs), Serper.dev (Google search), Apify (Google News), Prospeo (people search).
+- **Email finding and verification:** Reverse Contact, Hunter and Prospeo (via AnyAPI), every address checked by BounceBan, all through the Monid gateway.
+- **Delivery and ops:** Postmark (email), Slack (alerts and account updates), Attio (CRM app), a read-only MCP server for Claude, Playwright (headless site snapshots).
 
 ## What's private and why
 
