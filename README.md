@@ -78,10 +78,11 @@ Not everything we built stayed. These two were tested with real clients and drop
 
 Across US and Canadian agencies: **$350K+ in proposals and $160K+ in closed-won revenue.**
 
-- $116,649 closed won for a NY video production agency
-- $100,000 in proposals for a NY creative studio
-- $17,700 closed won for a Vancouver marketing agency
-- $27,000 closed won for a Washington DC video production agency
+- **$116,649 closed won** for a NY video production agency: 371 reached, 45 replies (12.1%), 20 unique / 32 total meetings (8.6%).
+- **$100,000 in proposals** for a NY creative studio: 390 reached, 40 replies (10.3%), 17 total meetings (4.4%).
+- **$17,700 closed won** for a Vancouver marketing agency: 107 reached, 18 replies (16.8%), 2 meetings (1.9%).
+- **$27,000 closed won** for a Washington DC video production agency.
+- Founders kept outreach streaks of 90, 43, 34 and 33 workdays.
 
 Scale: 138,000+ inbox addresses scanned, signals tracked across 25,000 contacts, 5,500+ contacts delivered with drafts across 500+ daily digests, 290+ real sends compared against their AI drafts.
 
