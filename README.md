@@ -78,9 +78,9 @@ Not everything we built stayed. These three were tested with real clients and dr
 
 **2. The relationship cleaning game** ([relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game)). We used it with one client and stopped after that client. After onboarding, the founder reviewed their AI-tiered contacts in a fast, pre-filled list. It still took too long: a roster of 2,000 to 3,000 contacts is hours of review, and it added work to the plate of a founder who signed up to have that work taken away.
 
-**3. The HubSpot app** ([hubspot-app-development](https://github.com/leonardcwh2731/hubspot-app-development)). We built a HubSpot app so agencies on HubSpot could see relationship context, signals, suggested outreach and tiers on their own contact records. We did not get enough traction for that service, so we stopped it.
-
 **What replaced the cleaning game.** We put the effort into the [contact selection agent](https://github.com/leonardcwh2731/contact-selection-agent). It ranks each client's own network automatically, on fit, relationship history, network and fresh signals, and learns from who the founder actually reaches out to. The founder gets better people to reconnect with, without doing any extra work.
+
+**3. The HubSpot app** ([hubspot-app-development](https://github.com/leonardcwh2731/hubspot-app-development)). We built a HubSpot app so agencies on HubSpot could see relationship context, signals, suggested outreach and tiers on their own contact records. We did not get enough traction for that service, so we stopped it.
 
 ## Results in production
 
