@@ -8,9 +8,9 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - **Made tiering deterministic and ICP-driven (May).** Every contact lands in one of five tiers by fixed rules, so the same roster always tiers the same way and the daily pick is explainable.
 - **Built the shared email-enrichment waterfall (April to December).** One ordered chain of finders and verifiers serves every phase, so a contact is either reachable at a current address or honestly marked unreachable. See [email-enrichment-waterfall](https://github.com/leonardcwh2731/email-enrichment-waterfall).
 - **Added hard client-trust guards on the digest (June).** A contact is never re-suggested inside its cooldown, and a card with no real reason to reach out is dropped and replaced instead of sent.
-- **Replaced the six-state outcome model with a nine-stage progress model (July to August).** Replies, meetings, referrals, proposals and closed deals are each dated to when they happened, which is what makes $350K+ in proposals and $160K+ closed won traceable to specific suggestions. See [outcome-attribution-and-journeys](https://github.com/leonardcwh2731/outcome-attribution-and-journeys).
+- **Replaced the six-state outcome model with a nine-stage progress model (July to August).** Replies, meetings, referrals, proposals and closed deals are each dated to when they happened, so each result is counted in the period it actually happened. See [outcome-attribution-and-journeys](https://github.com/leonardcwh2731/outcome-attribution-and-journeys).
 - **Turned the momentum numbers into an append-only event log with a nightly audit (August to September).** Every arrow in the client's banner now adds up day to day, and a wrong number is caught the night before a client reads it.
-- **Shipped the Contact Selection Agent (August to September).** It ranks each client's pool so the best contacts sit on page one, demotes vendors, and learns from who the client actually emails. It replaced two earlier experiments. See [contact-selection-agent](https://github.com/leonardcwh2731/contact-selection-agent).
+- **Shipped the Contact Selection Agent (August to September).** It ranks each client's pool so the best contacts sit on page one, demotes vendors, and learns from who the client actually emails. It replaced the relationship cleaning game. See [contact-selection-agent](https://github.com/leonardcwh2731/contact-selection-agent).
 - **Measured how much of each AI draft was really used (August to October).** 290+ sends were compared word by word against the suggested copy, which turned voice tuning from guesswork into a number. See [llm-draft-evaluation](https://github.com/leonardcwh2731/llm-draft-evaluation).
 - **Made delivery scheduled-only (September).** Nothing reaches a client unless the operator scheduled it, which removed a class of unwanted automatic sends.
 - **Added per-call cost tracking (June to October).** Every paid API call is logged per client, per day and per stage, so each digest, snapshot and maintenance run has a real cost.
@@ -181,7 +181,7 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Treated Gmail quota errors as transient with a backoff long enough to outlast the limit.
 
 **Experiments**
-- Removed the client relationship cleaning game and the review tables behind it, folding its "important" flag into the live ranking. See [relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game).
+- Stopped the client relationship cleaning game because founders took too long and it added work to their plate; removed its review tables and folded its "important" flag into the live ranking. See [relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game).
 - Retired the trial scan after measuring it: it could only order candidates by mailbox volume, which surfaced the wrong people, and the full scan already did the job.
 
 ## August 2026
@@ -231,7 +231,7 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Added a check that every sent digest was also captured, since a missing capture has no other symptom.
 
 **Experiments**
-- Built warm-intro discovery: split into named playbooks (ex-colleague, recommendations, post engagement), each recording which process found each person. It was later replaced by the selection agent's approach. See [warm-intro-discovery](https://github.com/leonardcwh2731/warm-intro-discovery).
+- Built warm-intro discovery: split into named playbooks (ex-colleague, recommendations, post engagement), each recording which process found each person. It was later stopped: agencies don't ask for introductions this way, requests take too long, and the people found were not always people the contact really knows. See [warm-intro-discovery](https://github.com/leonardcwh2731/warm-intro-discovery).
 - Archived a company-roster data provider after it stopped being used.
 
 ## July 2026
@@ -327,7 +327,7 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Capped the number of cards baked into the dashboard page, after a page grew too large to render.
 
 **Experiments**
-- Launched the relationship cleaning game: clients reviewed AI-tiered contacts in a paced, pre-filled list instead of a spreadsheet. It was removed at the end of the month in favour of fully automated onboarding. See [relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game).
+- Launched the relationship cleaning game: clients reviewed AI-tiered contacts in a paced, pre-filled list instead of a spreadsheet. It was removed at the end of the month in favour of fully automated onboarding, and later replaced by the contact selection agent. See [relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game).
 
 ## May 2026
 
