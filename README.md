@@ -59,18 +59,18 @@ More detail in [docs/architecture.md](docs/architecture.md).
 | [pipeline-reporting](https://github.com/leonardcwh2731/pipeline-reporting) | Raw counts don't say what to scale or stop; rates need the right denominators and a fair baseline |
 | [warm-intro-discovery](https://github.com/leonardcwh2731/warm-intro-discovery) | Finding who can introduce you to a new account is manual. **Experiment that did not work** (see below), stopped with nothing replacing it. Tracking referrals made inside email threads still runs in production |
 | [gtm-integrations](https://github.com/leonardcwh2731/gtm-integrations) | CRM and relationship data drift apart; an AI assistant needs read-only, logged access to client data |
-| [relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game) | Only the founder knows who was really a client, prospect or connector; reviewing 2,000+ contacts in a spreadsheet fails. **Experiment that did not work** (see below), replaced by the contact selection agent |
+| [relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game) | Only the founder knows who was really a client, prospect or connector; reviewing 2,000+ contacts in a spreadsheet fails. **Experiment that did not work** (used with one client, see below), replaced by the contact selection agent |
 
 ## Two experiments that did not work
 
 Not everything we built stayed. These two were tested with real clients and dropped, and what we learned shaped the system that runs today.
 
-**1. Finding who can introduce you** ([warm-intro-discovery](https://github.com/leonardcwh2731/warm-intro-discovery)). We used Prospeo and LinkedIn data to find people who could introduce a founder to a new account: ex-colleagues, people who recommended the contact, people who engage with their posts. It worked technically, but not commercially:
+**1. Finding who can introduce you** ([warm-intro-discovery](https://github.com/leonardcwh2731/warm-intro-discovery)). We used Prospeo and LinkedIn data to find people who could introduce a founder to a new account: ex-colleagues, people who recommended the contact, people who engage with their posts. The Prospeo ex-colleague search ran with clients for one to two weeks before we switched it off. It worked technically, but not commercially:
 - Agencies don't ask for introductions this way. A name alone is not a natural reason to ask a contact for a big favour.
 - An introduction request can take weeks or months, so nobody could tell whether a suggestion was worth it.
 - The people we found were not always the people the contact really knows. The ties that lead to an introduction are mostly invisible in public data, so better search could not fix it. We stopped the feature altogether, with nothing replacing it. One part survives: tracking referrals that contacts make inside email threads, which still runs in production.
 
-**2. The relationship cleaning game** ([relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game)). After onboarding, founders reviewed their AI-tiered contacts in a fast, pre-filled list. It still took too long: a 2,000 to 3,000 contact roster is hours of review, and it added work to the plate of a founder who signed up to have that work taken away.
+**2. The relationship cleaning game** ([relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game)). We used it with one client and stopped after that client. After onboarding, the founder reviewed their AI-tiered contacts in a fast, pre-filled list. It still took too long: a roster of 2,000 to 3,000 contacts is hours of review, and it added work to the plate of a founder who signed up to have that work taken away.
 
 **What replaced the cleaning game.** We put the effort into the [contact selection agent](https://github.com/leonardcwh2731/contact-selection-agent). It ranks each client's own network automatically, on fit, relationship history, network and fresh signals, and learns from who the founder actually reaches out to. The founder gets better people to reconnect with, without doing any extra work.
 
@@ -91,7 +91,7 @@ Scale: 138,000+ inbox addresses scanned, signals tracked across 25,000 contacts,
 - **Python** on DigitalOcean (an always-on service plus scheduled jobs), moved from n8n as the workflows outgrew no-code.
 - **Postgres (Supabase)** as one data layer linking inbox, calendar, enrichment, CRM and outcomes.
 - **Claude** for extraction, classification, ranking support and drafting, with rules enforced in code around every model call.
-- **Google:** Gmail API and Calendar API with read-only OAuth scopes, plus an Apps Script ping on the shared inbox for near-real-time alerts.
+- **Google:** Gmail API and Calendar API through Google OAuth, verified for restricted scopes (read-only Gmail and Calendar), plus an Apps Script ping on the shared inbox for near-real-time alerts.
 - **People and company data:** RapidAPI (LinkedIn profiles, posts, companies, jobs), FindyMail (reverse email lookup, the first LinkedIn discovery step), Serper.dev (Google search), Apify (Google News).
 - **Email finding and verification:** Reverse Contact, then Hunter, every address (including one already on file) checked by BounceBan, all through the Monid gateway.
 - **Delivery and ops:** Postmark (email), Slack (alerts and account updates), Attio (CRM app), a read-only MCP server for Claude, Playwright (headless site snapshots).

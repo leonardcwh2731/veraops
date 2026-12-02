@@ -230,7 +230,7 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Added a check that every sent digest was also captured, since a missing capture has no other symptom.
 
 **Experiments**
-- Built warm-intro discovery: split into named playbooks (ex-colleague, recommendations, post engagement), each recording which process found each person. It was later stopped: agencies don't ask for introductions this way, requests take too long, and the people found were not always people the contact really knows. See [warm-intro-discovery](https://github.com/leonardcwh2731/warm-intro-discovery).
+- Built warm-intro discovery: split into named playbooks (ex-colleague, recommendations, post engagement), each recording which process found each person. The Prospeo ex-colleague search ran with clients for one to two weeks before it was switched off, and the whole feature was later stopped: agencies don't ask for introductions this way, requests take too long, and the people found were not always people the contact really knows. See [warm-intro-discovery](https://github.com/leonardcwh2731/warm-intro-discovery).
 - Archived a company-roster data provider after it stopped being used.
 
 ## July 2026
@@ -250,7 +250,7 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Cut the job-posting recency window so stale postings stop being used as hooks.
 
 **Selection and ranking**
-- Made buyers-first an ordering in daily trigger enrichment, so thin rosters fill the top window with their best connectors instead of stalling.
+- Made buyers-first an ordering in trigger enrichment, so thin rosters fill the top window with their best connectors instead of stalling.
 - Loosened eligibility for a small set of low-activity accounts so their digests stop running short.
 
 **Drafting and voice**
@@ -325,7 +325,7 @@ This is the month-by-month record of how Relationship Digest changed after it mo
 - Capped the number of cards baked into the dashboard page, after a page grew too large to render.
 
 **Experiments**
-- Launched the relationship cleaning game: clients reviewed AI-tiered contacts in a paced, pre-filled list instead of a spreadsheet. It was stopped at the end of the month because founders took too long and it added work to their plate; the contact selection agent later replaced it. See [relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game).
+- Launched the relationship cleaning game with one client: the founder reviewed AI-tiered contacts in a paced, pre-filled list instead of a spreadsheet. We stopped after that client, at the end of the month, because the review took too long and added work to the founder's plate; the contact selection agent later replaced it. See [relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game).
 
 ## May 2026
 
