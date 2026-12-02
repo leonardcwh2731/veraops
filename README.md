@@ -77,7 +77,7 @@ Scale: 138,000+ inbox addresses scanned, signals tracked across 25,000 contacts,
 - **Claude** for extraction, classification, ranking support and drafting, with rules enforced in code around every model call.
 - **Google:** Gmail API, Calendar API, Gmail push via Cloud Pub/Sub, OAuth with restricted-scope verification.
 - **People and company data:** RapidAPI (LinkedIn profiles, posts, companies, jobs), Serper.dev (Google search), Apify (Google News), Prospeo (people search).
-- **Email finding and verification:** Reverse Contact, Hunter and Prospeo (via AnyAPI), every address checked by BounceBan, all through the Monid gateway.
+- **Email finding and verification:** Reverse Contact, then Hunter, every address (including one already on file) checked by BounceBan, all through the Monid gateway.
 - **Delivery and ops:** Postmark (email), Slack (alerts and account updates), Attio (CRM app), a read-only MCP server for Claude, Playwright (headless site snapshots).
 
 ## What's private and why
