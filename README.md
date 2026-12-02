@@ -35,6 +35,7 @@ flowchart LR
     K --> L[pipeline-reporting]
     G -.-> M[warm-intro-discovery]
     K -.-> N[gtm-integrations: Attio CRM + MCP]
+    G -.-> O[relationship-cleaning-game: client review, retired]
 ```
 
 More detail in [docs/architecture.md](docs/architecture.md).
@@ -55,6 +56,7 @@ More detail in [docs/architecture.md](docs/architecture.md).
 | [pipeline-reporting](https://github.com/leonardcwh2731/pipeline-reporting) | Raw counts don't say what to scale or stop; rates need the right denominators and a fair baseline |
 | [warm-intro-discovery](https://github.com/leonardcwh2731/warm-intro-discovery) | Finding who can introduce you to a new account is manual; referrals inside threads get lost |
 | [gtm-integrations](https://github.com/leonardcwh2731/gtm-integrations) | CRM and relationship data drift apart; an AI assistant needs read-only, logged access to client data |
+| [relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game) | Only the founder knows who was really a client, prospect or connector; reviewing 2,000+ contacts in a spreadsheet fails (retired once tiering was automated) |
 
 ## Results in production
 

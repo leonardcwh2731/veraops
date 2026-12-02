@@ -17,6 +17,9 @@ Selected changes to the production system, with why they were made. Client names
 - Added a buyer-fit gate to the selection agent so suppliers and rival agencies can never reach the top of the list.
 - Started learning from client behaviour: who they reached out to and who they rejected, with minimum sample sizes.
 
+## 2026-06
+- Retired the client cleaning game once automated tiering was accurate enough to remove the human review step. See relationship-cleaning-game.
+
 ## 2026-08
 - Replaced derived momentum numbers with an append-only event log and a nightly audit that checks every total adds up.
 - Added cost tracking for every paid API call, per client, per day and per stage.
