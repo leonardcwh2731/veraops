@@ -22,20 +22,20 @@ Every weekday, each agency founder gets a short digest with three people worth r
 
 ```mermaid
 flowchart LR
-    A[Gmail + Calendar] --> B[inbox-relationship-mining]
-    B --> C[linkedin-identity-resolution]
-    C --> D[profile-and-company-enrichment]
-    D --> E[email-enrichment-waterfall]
-    E --> F[buying-signal-detection]
-    F --> G[contact-selection-agent]
-    G --> H[outreach-voice-and-guardrails]
+    A[Gmail + Calendar] --> B["inbox-relationship-mining"]
+    B --> C["linkedin-identity-resolution"]
+    C --> D["profile-and-company-enrichment"]
+    D --> E["email-enrichment-waterfall"]
+    E --> F["buying-signal-detection"]
+    F --> G["contact-selection-agent"]
+    G --> H["outreach-voice-and-guardrails"]
     H --> I((Daily digest))
     I --> J[llm-draft-evaluation]
-    I --> K[outcome-attribution-and-journeys]
+    I --> K["outcome-attribution-and-journeys"]
     K --> L[pipeline-reporting]
     G -.-> M[warm-intro-discovery]
-    K -.-> N[gtm-integrations: Attio CRM + MCP]
-    G -.-> O[relationship-cleaning-game: client review]
+    K -.-> N["gtm-integrations:<br/>Attio CRM + MCP"]
+    G -.-> O["relationship-cleaning-game:<br/>client review"]
 ```
 
 More detail in [docs/architecture.md](docs/architecture.md).
