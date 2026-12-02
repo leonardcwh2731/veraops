@@ -21,22 +21,25 @@ Every weekday, each agency founder gets a short digest with three people worth r
 ## Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart LR
-    A[Gmail + Calendar] --> B["inbox-relationship-mining"]
-    B --> C["linkedin-identity-resolution"]
-    C --> D["profile-and-company-enrichment"]
-    D --> E["email-enrichment-waterfall"]
-    E --> F["buying-signal-detection"]
-    F --> G["contact-selection-agent"]
-    G --> H["outreach-voice-and-guardrails"]
-    H --> I((Daily digest))
-    I --> J[llm-draft-evaluation]
-    I --> K["outcome-attribution-and-journeys"]
-    K --> L[pipeline-reporting]
-    G -.-> M[warm-intro-discovery]
-    K -.-> N["gtm-integrations:<br/>Attio CRM + MCP"]
-    G -.-> O["relationship-cleaning-game:<br/>client review"]
+    A["Gmail +<br/>Calendar"] --> B["Find real<br/>connections"]
+    B --> C["Match each<br/>to LinkedIn"]
+    C --> D["Add role +<br/>company"]
+    D --> E["Find a<br/>working<br/>email"]
+    E --> F["Watch for<br/>buying<br/>signals"]
+    F --> G["Pick today's<br/>3 contacts"]
+    G --> H["Draft in the<br/>founder's<br/>voice"]
+    H --> I(("Daily<br/>digest"))
+    I --> J["Score the<br/>drafts"]
+    I --> K["Track<br/>replies +<br/>meetings"]
+    K --> L["Report<br/>results"]
+    G -.-> M["Find warm<br/>intros"]
+    K -.-> N["Link CRM<br/>(Attio) and<br/>Claude"]
+    G -.-> O["Founder<br/>sorts<br/>contacts"]
 ```
+
+Each box is one process repo, listed in the table below in the same order: find connections, match, add role and company, find email, watch signals, pick, draft, score drafts, track replies, report, then the three side processes (warm intros, CRM and Claude access, founder review).
 
 More detail in [docs/architecture.md](docs/architecture.md).
 
