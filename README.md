@@ -68,11 +68,11 @@ Not everything we built stayed. These two were tested with real clients and drop
 **1. Finding who can introduce you** ([warm-intro-discovery](https://github.com/leonardcwh2731/warm-intro-discovery)). We used Prospeo and LinkedIn data to find people who could introduce a founder to a new account: ex-colleagues, people who recommended the contact, people who engage with their posts. It worked technically, but not commercially:
 - Agencies don't ask for introductions this way. A name alone is not a natural reason to ask a contact for a big favour.
 - An introduction request can take weeks or months, so nobody could tell whether a suggestion was worth it.
-- The people we found were not always the people the contact really knows. The ties that lead to an introduction are mostly invisible in public data, so better search could not fix it.
+- The people we found were not always the people the contact really knows. The ties that lead to an introduction are mostly invisible in public data, so better search could not fix it. We stopped the feature altogether.
 
 **2. The relationship cleaning game** ([relationship-cleaning-game](https://github.com/leonardcwh2731/relationship-cleaning-game)). After onboarding, founders reviewed their AI-tiered contacts in a fast, pre-filled list. It still took too long: a 2,000 to 3,000 contact roster is hours of review, and it added work to the plate of a founder who signed up to have that work taken away.
 
-**What we did instead.** We put the effort into the [contact selection agent](https://github.com/leonardcwh2731/contact-selection-agent). It ranks each client's own network automatically, on fit, relationship history, network and fresh signals, and learns from who the founder actually reaches out to. The founder gets better people to reconnect with, without doing any extra work.
+**What replaced the cleaning game.** We put the effort into the [contact selection agent](https://github.com/leonardcwh2731/contact-selection-agent). It ranks each client's own network automatically, on fit, relationship history, network and fresh signals, and learns from who the founder actually reaches out to. The founder gets better people to reconnect with, without doing any extra work.
 
 ## Results in production
 
