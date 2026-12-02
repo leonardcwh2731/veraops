@@ -22,7 +22,7 @@ Selected changes to the production system, with why they were made. Client names
 - Added cost tracking for every paid API call, per client, per day and per stage.
 
 ## 2026-06
-- Retired the client cleaning game once automated tiering was accurate enough to remove the human review step. See relationship-cleaning-game.
+- Launched the relationship cleaning game: clients review AI-tiered contacts in a paced, pre-filled list instead of a spreadsheet. See relationship-cleaning-game.
 
 ## 2025-2026
 - Moved the system from n8n to Python on DigitalOcean as the workflows outgrew no-code.
