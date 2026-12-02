@@ -1,0 +1,88 @@
+# Relationship Digest: turning dormant relationships into pipeline
+
+> I designed, built and run this system end to end as the founder of VeraOps. This repo is the map. Each box below links to a standalone repo that shows one process, with a demo that runs in two minutes on synthetic data.
+
+## The problem
+
+Creative and marketing agencies win most of their work through relationships: past clients, old collaborators, people who moved to a new company. That network sits in the founder's inbox, not in a CRM, and most of it goes quiet. Nobody has time to read ten years of email to work out who is worth a message today, what to say, and whether it worked.
+
+## What the system does
+
+Every weekday, each agency founder gets a short digest with three people worth reconnecting with, a reason to reach out today, and a drafted email in their own voice. Behind it:
+
+1. **Mine** the founder's Gmail and Calendar for real two-way relationships.
+2. **Resolve** each address to a person, a LinkedIn profile and a company.
+3. **Enrich** with a current, deliverable email address.
+4. **Watch** for buying signals: job changes, posts, company news, hiring.
+5. **Select** the three best contacts for today.
+6. **Write** a draft that sounds like the founder, with guardrails in code.
+7. **Measure** what the founder kept, what came back (replies, meetings, proposals, deals) and report it.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Gmail + Calendar] --> B[inbox-relationship-mining]
+    B --> C[linkedin-identity-resolution]
+    C --> D[profile-and-company-enrichment]
+    D --> E[email-enrichment-waterfall]
+    E --> F[buying-signal-detection]
+    F --> G[contact-selection-agent]
+    G --> H[outreach-voice-and-guardrails]
+    H --> I((Daily digest))
+    I --> J[llm-draft-evaluation]
+    I --> K[outcome-attribution-and-journeys]
+    K --> L[pipeline-reporting]
+    G -.-> M[warm-intro-discovery]
+    K -.-> N[gtm-integrations: Attio CRM + MCP]
+```
+
+More detail in [docs/architecture.md](docs/architecture.md).
+
+## The process repos
+
+| Repo | Problem it solves |
+|---|---|
+| [inbox-relationship-mining](https://github.com/leonardcwh2731/inbox-relationship-mining) | The network is buried under newsletters, role mailboxes, mass invites and blasts; access must be read-only and operator-started |
+| [linkedin-identity-resolution](https://github.com/leonardcwh2731/linkedin-identity-resolution) | Search returns the wrong person confidently; one person appears under several URLs; old addresses match new hires |
+| [profile-and-company-enrichment](https://github.com/leonardcwh2731/profile-and-company-enrichment) | A name and email say nothing about seniority, employer or company type; "job change" gets claimed from a stale email domain |
+| [email-enrichment-waterfall](https://github.com/leonardcwh2731/email-enrichment-waterfall) | Addresses go stale; providers differ in coverage and cost; "verified" can mean a former employer |
+| [buying-signal-detection](https://github.com/leonardcwh2731/buying-signal-detection) | A dormant contact needs a believable reason to reach out today; most signals are stale, duplicated or irrelevant |
+| [contact-selection-agent](https://github.com/leonardcwh2731/contact-selection-agent) | Picking 3 of 600 by hand is slow; keyword ICP promotes suppliers and rivals; ranking should learn from what the client does |
+| [outreach-voice-and-guardrails](https://github.com/leonardcwh2731/outreach-voice-and-guardrails) | AI outreach sounds generic; learning from all sent mail copies the campaign voice; prompt-only rules drift |
+| [llm-draft-evaluation](https://github.com/leonardcwh2731/llm-draft-evaluation) | You can't improve AI copy you don't measure; one edit should not become a permanent rule |
+| [outcome-attribution-and-journeys](https://github.com/leonardcwh2731/outcome-attribution-and-journeys) | Naive mailbox detection inflates wins; one label hides how a relationship unfolded |
+| [pipeline-reporting](https://github.com/leonardcwh2731/pipeline-reporting) | Raw counts don't say what to scale or stop; rates need the right denominators and a fair baseline |
+| [warm-intro-discovery](https://github.com/leonardcwh2731/warm-intro-discovery) | Finding who can introduce you to a new account is manual; referrals inside threads get lost |
+| [gtm-integrations](https://github.com/leonardcwh2731/gtm-integrations) | CRM and relationship data drift apart; an AI assistant needs read-only, logged access to client data |
+
+## Results in production
+
+Across US and Canadian agencies: **$350K+ in proposals and $160K+ in closed-won revenue.**
+
+- **$116,649 closed won** for a NY video production agency: 371 reached, 45 replies (12.1%), 20 unique / 32 total meetings (8.6%).
+- **$100,000 in proposals** for a NY creative studio: 390 reached, 40 replies (10.3%), 17 total meetings (4.4%).
+- **$17,700 closed won** for a Vancouver marketing agency: 107 reached, 18 replies (16.8%), 2 meetings (1.9%).
+- **$27,000 closed won** for a Washington DC video production agency.
+- Founders kept outreach streaks of 90, 43, 34 and 33 workdays.
+
+Scale: 138,000+ inbox addresses scanned, signals tracked across 25,000 contacts, 5,500+ contacts delivered with drafts across 500+ daily digests, 290+ real sends compared against their AI drafts.
+
+## How it is built
+
+- **Python** on DigitalOcean (an always-on service plus scheduled jobs), moved from n8n as the workflows outgrew no-code.
+- **Postgres (Supabase)** as one data layer linking inbox, calendar, enrichment, CRM and outcomes.
+- **Claude** for extraction, classification, ranking support and drafting, with rules enforced in code around every model call.
+- **Integrations:** Gmail and Calendar (Google restricted-scope verified), LinkedIn data APIs, email finders and verifiers, Attio, Slack, Postmark.
+
+## What's private and why
+
+Client data, tuned scoring weights, production prompts and per-client playbooks stay in a private repository to protect the agencies I work with. The public repos show the same processes with simplified rules, example weights and synthetic data. See [docs/whats-private.md](docs/whats-private.md).
+
+## Recent work
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## Contact
+
+Leonard Chin, GTM Engineer (Revenue Data & AI Campaigns), Singapore. [LinkedIn](https://www.linkedin.com/in/leonard-chin/) · [VeraOps](https://veraops.com)
